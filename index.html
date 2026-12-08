@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Convert photos, GIFs, and videos to ASCII text art for free. Preview changes live, copy the text, or download your artwork. Media stays in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ASCII Converter - Runs on your browser for free.">
+  <meta property="og:description" content="Convert photos, GIFs, and videos to ASCII text art for free. Preview changes live, copy the text, or download your artwork. Media stays in your browser.">
+  <title>ASCII Converter - Runs on your browser for free.</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="sculpture.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="mp4.js"></script>
+  <script defer src="video.js"></script>
+  <script defer src="export.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <main id="studio" class="studio" aria-label="ASCII Converter text art studio">
+    <section id="field" class="field" aria-label="Artwork workspace">
+      <canvas id="surface" aria-label="Original media and text art preview"></canvas>
+      <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="signal signal-left"><span id="left-label">Original</span></div>
+      <div class="signal signal-right"><span id="right-label">Text art</span></div>
+      <div class="source-launcher">
+        <div class="source-buttons">
+          <button id="quick-import" type="button" data-action="browse" data-icon="file" aria-describedby="source-detail"><span id="open-label">Open a file</span></button>
+          <button class="source-more glass" type="button" data-tool="import" data-icon="more" aria-expanded="false" aria-controls="tool-panel" aria-label="More ways to open media" title="Paste, camera, or screen sharing"><span>More options</span></button>
+        </div>
+        <div class="source-context">
+          <span id="source-name">Sample artwork</span>
+          <button id="sample-play" type="button" class="sample-play" data-action="play" data-icon="pause" aria-label="Pause sample" title="Pause sample"></button>
+        </div>
+        <p id="source-detail">Drop a photo, GIF, or video to make text art.</p>
+      </div>
+
+      <div id="prism" class="prism" data-axis="vertical">
+        <button id="prism-handle" type="button" role="slider" aria-label="Drag to compare the original and text art" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46" title="Drag to compare. Arrow keys also work."><span data-icon="split"></span></button>
+        <span id="prism-hint" class="prism-hint" aria-hidden="true">Drag to compare</span>
+      </div>
+      <div id="brush-cursor" class="brush-cursor" hidden></div>
+      <div class="coordinate-strip" aria-hidden="true"></div>
+
+      <div class="signature">
+        <span id="grid-readout" class="grid-readout"></span>
+        <h1>ASCII Converter</h1>
+        <p>Runs on your browser for free.</p>
+        <div class="project-links">
+          <a href="about.html" target="_blank" rel="noopener noreferrer" aria-label="About and credits (opens in a new tab)">About &amp; credits</a>
+          <a href="https://eloiyavh.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="My projects (opens in a new tab)">My projects</a>
+          <a href="mailto:aoxcinh@gmail.com?subject=Buy%20me%20a%20coffee" aria-label="Buy me a coffee by email">Buy me a coffee</a>
+        </div>
+      </div>
+
+      <div id="drop-overlay" class="drop-overlay" hidden><span data-icon="import"></span>Drop to make text art</div>
+      <div id="timeline" class="timeline glass" hidden>
+        <button type="button" class="icon-button" data-action="play" data-icon="pause" aria-label="Pause playback"></button>
+        <span id="time-now" class="timecode">00:00.00</span>
+        <div class="film-track">
+          <div id="film-frames" aria-hidden="true"></div>
+          <input id="scrub" type="range" min="0" max="10" value="0" step="0.001" aria-label="Playback position">
+        </div>
+        <span id="time-end" class="timecode">00:10.00</span>
+      </div>
+    </section>
+
+    <div class="console">
+      <div class="zoom-rack glass" role="group" aria-label="Canvas zoom">
+        <button data-action="zoom-out" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+        <button id="zoom-readout" data-action="fit" aria-label="Fit artwork to the screen" title="Fit to screen">100%</button>
+        <button data-action="zoom-in" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+      </div>
+      <div class="dock glass" role="group" aria-label="Edit artwork">
+        <button type="button" data-tool="view" data-icon="compare" aria-expanded="false" aria-controls="tool-panel"><span>Compare</span></button>
+        <button type="button" data-tool="glyphs" data-icon="glyph" aria-expanded="false" aria-controls="tool-panel"><span>Characters</span></button>
+        <button type="button" data-tool="process" data-icon="adjust" aria-expanded="false" aria-controls="tool-panel"><span>Light &amp; color</span></button>
+        <button type="button" id="field-tool" data-tool="field" data-icon="brush" aria-expanded="false" aria-controls="tool-panel"><span>Paint</span></button>
+        <button type="button" id="playback-tool" data-tool="playback" data-icon="play" aria-expanded="false" aria-controls="tool-panel" hidden><span>Playback</span></button>
+      </div>
+      <button id="save-tool" type="button" class="save-tool glass" data-tool="export" data-icon="export" aria-expanded="false" aria-controls="tool-panel"><span>Save artwork</span></button>
+    </div>
+
+    <div id="tool-panel" class="tool-panel glass" role="region" aria-labelledby="tool-heading" hidden></div>
+    <input id="file-input" type="file" accept="image/*,video/*,.gif,.svg,.bmp,.webm,.mp4,.mov,.m4v,.ogv" hidden>
+    <input id="preset-input" type="file" accept="application/json,.json" hidden>
+    <div id="notice" class="notice glass" role="status" aria-live="polite" hidden></div>
+    <button id="present-exit" type="button" data-action="presentation" class="present-exit glass" hidden>Exit presentation <kbd>Esc</kbd></button>
+  </main>
+</body>
+</html>
