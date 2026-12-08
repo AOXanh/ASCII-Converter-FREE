@@ -15,7 +15,9 @@ python -m http.server 8717 --bind 127.0.0.1
 ```
 
 Open [http://127.0.0.1:8717](http://127.0.0.1:8717). Press **Ctrl+C** in the terminal to stop the server.
+
 or
+
 Access it online through: https://ascii-conv.netlify.app/
 
 ## Make text art
